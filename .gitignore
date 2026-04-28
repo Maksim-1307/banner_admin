@@ -1,2 +1,4 @@
 password.md
 .DS_Store
+data/users.json
+*.zip

@@ -41,16 +41,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['banner_image'])) {
         exit;
     }
     
-    $allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+    $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'video/mp4'];
     $fileType = mime_content_type($_FILES['banner_image']['tmp_name']);
     
     if (!in_array($fileType, $allowedTypes)) {
-        header('Location: dashboard.php?error=Разрешены только JPG, PNG и GIF');
+        header('Location: dashboard.php?error=Разрешены только JPG, PNG, GIF, WebP и MP4 файлы');
         exit;
     }
     
     if ($_FILES['banner_image']['size'] > 2 * 1024 * 1024) {
-        header('Location: dashboard.php?error=Размер файла не должен превышать 2MB');
+        header('Location: dashboard.php?error=Размер файла не должен превышать 2MB, иначе сайт будет долго грузиться');
         exit;
     }
     
@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['banner_image'])) {
             'date' => date('Y-m-d H:i:s')
         ];
         
-        $banners[] = $newBanner;
+        $banners = [$newBanner];
         file_put_contents($bannersFile, json_encode($banners, JSON_PRETTY_PRINT));
         
         header('Location: dashboard.php?msg=Баннер успешно добавлен');

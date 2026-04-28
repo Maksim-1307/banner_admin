@@ -53,7 +53,7 @@ if (file_exists($bannersFile)) {
         <?php endif; ?>
 
         <div class="upload-form">
-            <h3>Добавить новый баннер</h3>
+            <h3>Изменить баннер</h3>
             <form action="upload.php" method="POST" enctype="multipart/form-data">
                 <div>
                     <label>Изображение баннера (JPG, PNG, GIF до 2MB):</label><br>
@@ -63,12 +63,12 @@ if (file_exists($bannersFile)) {
                     <label>Ссылка баннера:</label><br>
                     <input type="url" name="banner_link" placeholder="https://example.com" required>
                 </div>
-                <button type="submit" class="submit-btn">Добавить баннер</button>
+                <button type="submit" class="submit-btn">Сохранить</button>
             </form>
         </div>
 
         <div class="banners-list">
-            <h3>Список баннеров</h3>
+            <h3>Текущий баннер</h3>
             <?php if (empty($banners)): ?>
                 <p>Нет добавленных баннеров</p>
             <?php else: ?>
